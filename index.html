@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hydra Command Interface V2</title>
+  <meta name="description" content="Base propre V2 pour Hydra Command Interface.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">HA</span>
+        <div>
+          <p class="eyebrow">Hydra Army</p>
+          <h1>Command Interface V2</h1>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <button class="nav-link is-active" data-view="dashboard">Tableau de bord</button>
+        <button class="nav-link" data-view="auth">Connexion</button>
+        <button class="nav-link" data-view="directory">Membres & crews</button>
+        <button class="nav-link" data-view="operations">Operations</button>
+        <button class="nav-link" data-view="tactical">Carte tactique</button>
+        <button class="nav-link" data-view="admin">Admin</button>
+      </nav>
+
+      <section class="status-panel">
+        <p class="panel-label">Etat V2</p>
+        <ul class="status-list">
+          <li><span class="status-dot pending"></span>Connexion</li>
+          <li><span class="status-dot pending"></span>Base commune</li>
+          <li><span class="status-dot pending"></span>Historique</li>
+          <li><span class="status-dot pending"></span>Carte tactique</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Base de reconstruction</p>
+          <h2>Une V2 propre, plus claire et plus stable</h2>
+          <p class="hero-copy">
+            Cette version sert de fondation propre pour la suite : connexion, base de donnees commune,
+            historique, fiches detaillees, operations et carte tactique plus fiable.
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <p class="panel-label">Version</p>
+          <strong>Hydra Command Interface V2</strong>
+          <span>Front statique en JavaScript, architecture modulaire</span>
+        </div>
+      </header>
+
+      <section class="view is-visible" data-view-panel="dashboard">
+        <div class="grid">
+          <article class="card metric-card">
+            <p class="panel-label">Objectif</p>
+            <strong>Refaire proprement</strong>
+            <span>On garde l'hebergement simple et on repart sur une base claire.</span>
+          </article>
+
+          <article class="card metric-card">
+            <p class="panel-label">Architecture</p>
+            <strong>Modules separes</strong>
+            <span>Chaque bloc aura son fichier et sa logique propre.</span>
+          </article>
+
+          <article class="card metric-card">
+            <p class="panel-label">Priorite</p>
+            <strong>Connexion + donnees</strong>
+            <span>On construit d'abord ce qui rend l'outil utile pour toute l'equipe.</span>
+          </article>
+        </div>
+
+        <div class="grid two-columns">
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="panel-label">Modules prevus</p>
+                <h3>Ce qu'on va construire ici</h3>
+              </div>
+            </div>
+            <ul class="feature-list" id="feature-list"></ul>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="panel-label">Ordre de travail</p>
+                <h3>Plan de construction</h3>
+              </div>
+            </div>
+            <ol class="step-list" id="roadmap-list"></ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view-panel="auth">
+        <div class="grid two-columns auth-grid">
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="panel-label">Bloc 1</p>
+                <h3>Connexion et roles</h3>
+              </div>
+            </div>
+            <p class="card-copy">
+              Cette base gere deja une session locale propre pour preparer les acces
+              <strong>commandement</strong>, <strong>officier</strong> et <strong>soldat</strong>.
+            </p>
+            <div class="auth-demo">
+              <strong>Profils de demonstration</strong>
+              <span>`ghost / hydra001` = Commandement</span>
+              <span>`raven / hydra014` = Officier</span>
+              <span>`shade / hydra057` = Soldat</span>
+            </div>
+
+            <form id="auth-form" class="auth-form">
+              <label class="field">
+                <span>Nom d'utilisateur</span>
+                <input id="auth-username" name="username" type="text" placeholder="Ex: Ghost" required>
+              </label>
+
+              <label class="field">
+                <span>Mot de passe</span>
+                <input id="auth-password" name="password" type="password" placeholder="Entrez un mot de passe" required>
+              </label>
+
+              <div class="action-row">
+                <button class="primary-button" type="submit">Ouvrir la session</button>
+                <button class="ghost-button" id="auth-logout" type="button">Fermer la session</button>
+              </div>
+            </form>
+            <p id="auth-feedback" class="feedback-line"></p>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="panel-label">Etat de session</p>
+                <h3>Utilisateur actif</h3>
+              </div>
+            </div>
+
+            <div id="session-card" class="session-card"></div>
+
+            <div class="section-head auth-subhead">
+              <div>
+                <p class="panel-label">Droits du role</p>
+                <h3>Acces rapides</h3>
+              </div>
+            </div>
+            <div id="role-permissions" class="permissions-grid"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view-panel="directory">
+        <div class="grid two-columns">
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="panel-label">Bloc 2</p>
+                <h3>Membres</h3>
+              </div>
+            </div>
+            <p class="card-copy">
+              Ici on placera les fiches membres, la recherche avancee, les filtres, la modification,
+              la suppression et l'historique des actions.
+            </p>
+            <div class="directory-tools">
+              <label class="field">
+                <span>Recherche</span>
+                <input id="member-search" type="search" placeholder="Chercher un membre, un grade ou une unite">
+              </label>
+
+              <div class="filter-grid">
+                <label class="field">
+                  <span>Grade</span>
+                  <select id="member-grade-filter">
+                    <option value="all">Tous</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Unite</span>
+                  <select id="member-unit-filter">
+                    <option value="all">Toutes</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Statut</span>
+                  <select id="member-status-filter">
+                    <option value="all">Tous</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div id="members-preview" class="list-shell"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="panel-label">Bloc 2</p>
+                <h3>Fiche detaillee</h3>
+              </div>
+            </div>
+            <p class="card-copy">
+              Clique sur un membre pour voir sa fiche detaillee. Cette base servira ensuite a gerer
+              les modifications, l'historique, les rapports et les donnees partagees.
+            </p>
+            <div id="member-detail" class="detail-shell"></div>
+
+            <div class="section-head detail-subhead">
+              <div>
+                <p class="panel-label">Bloc 2</p>
+                <h3>Historique</h3>
+              </div>
+            </div>
+            <div id="member-history" class="history-shell"></div>
+
+            <div class="section-head detail-subhead">
+              <div>
+                <p class="panel-label">Bloc 2</p>
+                <h3>Crews</h3>
+              </div>
+            </div>
+            <div id="crews-preview" class="list-shell"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view-panel="operations">
+        <div class="grid two-columns">
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="panel-label">Bloc 3</p>
+                <h3>Journal, ordres et alertes</h3>
+              </div>
+            </div>
+            <div class="operations-tools">
+              <label class="field">
+                <span>Type d'entree</span>
+                <select id="operation-type">
+                  <option value="journal">Journal</option>
+                  <option value="ordre">Ordre</option>
+                  <option value="alerte">Alerte</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Titre</span>
+                <input id="operation-title" type="text" placeholder="Ex: Preparation extraction nord" required>
+              </label>
+
+              <label class="field">
+                <span>Niveau</span>
+                <select id="operation-priority">
+                  <option value="normal">Normal</option>
+                  <option value="important">Important</option>
+                  <option value="critique">Critique</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Description</span>
+                <textarea id="operation-text" rows="4" placeholder="Ecris ici le contenu de l'entree"></textarea>
+              </label>
+
+              <button id="operation-submit" class="primary-button" type="button">Ajouter l'entree</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="panel-label">Bloc 3</p>
+                <h3>Flux operations</h3>
+              </div>
+            </div>
+            <div class="operations-board">
+              <section>
+                <div class="section-head compact-head">
+                  <div>
+                    <p class="panel-label">Journal</p>
+                    <h3>Journal de mission</h3>
+                  </div>
+                </div>
+                <div id="journal-list" class="stack"></div>
+              </section>
+
+              <section>
+                <div class="section-head compact-head">
+                  <div>
+                    <p class="panel-label">Ordres</p>
+                    <h3>Ordres du jour</h3>
+                  </div>
+                </div>
+                <div id="orders-list" class="stack"></div>
+              </section>
+
+              <section>
+                <div class="section-head compact-head">
+                  <div>
+                    <p class="panel-label">Alertes</p>
+                    <h3>Alertes actives</h3>
+                  </div>
+                </div>
+                <div id="alerts-list" class="stack"></div>
+              </section>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view-panel="tactical">
+        <div class="grid tactical-grid">
+          <article class="card tactical-canvas-card">
+            <div class="section-head">
+              <div>
+                <p class="panel-label">Bloc 4</p>
+                <h3>Carte tactique propre</h3>
+              </div>
+            </div>
+            <div class="tactical-toolbar">
+              <label class="field">
+                <span>Mode</span>
+                <select id="tactical-mode">
+                  <option value="marker">Poser une icone</option>
+                  <option value="zone">Dessiner une zone</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Type</span>
+                <select id="tactical-marker-type">
+                  <option value="unit">Unite</option>
+                  <option value="target">Objectif</option>
+                  <option value="threat">Menace</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Nom</span>
+                <input id="tactical-label" type="text" placeholder="Ex: Escouade Alpha">
+              </label>
+            </div>
+            <div class="tactical-stage">
+              <img
+                id="tactical-preview"
+                src="./assets/map-view-01.png"
+                alt="Apercu tactique"
+                draggable="false">
+              <div id="tactical-overlay" class="tactical-overlay"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="panel-label">Vues</p>
+                <h3>Choix de carte</h3>
+              </div>
+            </div>
+            <div id="tactical-views" class="tactical-views"></div>
+
+            <div class="section-head detail-subhead">
+              <div>
+                <p class="panel-label">Elements</p>
+                <h3>Carte active</h3>
+              </div>
+            </div>
+            <div id="tactical-items" class="history-shell"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view-panel="admin">
+        <div class="grid two-columns">
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="panel-label">Bloc final</p>
+                <h3>Admin</h3>
+              </div>
+            </div>
+            <div class="admin-tools">
+              <button id="admin-export-pdf" class="primary-button" type="button">Exporter en PDF</button>
+              <button id="admin-export-json" class="ghost-button" type="button">Exporter les donnees JSON</button>
+              <button id="admin-clear-session" class="ghost-button" type="button">Fermer la session</button>
+            </div>
+
+            <div class="section-head detail-subhead">
+              <div>
+                <p class="panel-label">Historique global</p>
+                <h3>Dernieres actions</h3>
+              </div>
+            </div>
+            <div id="admin-history" class="history-shell"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="panel-label">Etat</p>
+                <h3>Pilotage global</h3>
+              </div>
+            </div>
+            <div id="admin-summary" class="admin-summary"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
